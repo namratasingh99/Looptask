@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Task — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1 id="post-task-heading">Post a Freelance Task</h1>
+            <p class="page-subtitle">Describe your project clearly to receive strong proposals from verified college peers.</p>
+        </div>
+        <a href="/pages/my-tasks.html" class="btn btn-secondary">Back to My Tasks</a>
+    </div>
+
+    <section class="panel">
+        <form id="post-task-form" novalidate>
+            <div class="form-group">
+                <label for="task-title">Task Title</label>
+                <input id="task-title" name="title" class="form-control" required maxlength="160"
+                       placeholder="e.g. Build responsive registration site for college hackathon">
+                <div class="field-error" data-error-for="title"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="task-description">Detailed Description</label>
+                <textarea id="task-description" name="description" rows="5" class="form-control" required
+                          placeholder="Outline deliverables, tech stack, milestones, and expectations..."></textarea>
+                <div class="field-error" data-error-for="description"></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category" name="category" class="form-control" required>
+                        <option value="DEVELOPMENT">Development</option>
+                        <option value="DESIGN">Design</option>
+                        <option value="WRITING">Writing</option>
+                        <option value="DATA_ANALYSIS">Data Analysis</option>
+                        <option value="VIDEO_MEDIA">Video &amp; Media</option>
+                        <option value="MARKETING">Marketing</option>
+                        <option value="TUTORING">Tutoring</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-type">Pricing Type</label>
+                    <select id="task-type" name="taskType" class="form-control" required>
+                        <option value="FIXED_PRICE">Fixed Price</option>
+                        <option value="HOURLY">Hourly Rate</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="task-budget-min">Minimum Budget (INR)</label>
+                    <input id="task-budget-min" name="budgetMin" type="number" min="0" step="1" class="form-control" required>
+                    <div class="field-error" data-error-for="budgetMin"></div>
+                </div>
+                <div class="form-group">
+                    <label for="task-budget-max">Maximum Budget (INR, optional)</label>
+                    <input id="task-budget-max" name="budgetMax" type="number" min="0" step="1" class="form-control">
+                    <div class="field-error" data-error-for="budgetMax"></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="task-deadline">Deadline (optional)</label>
+                    <input id="task-deadline" name="deadline" type="datetime-local" class="form-control">
+                    <div class="field-error" data-error-for="deadline"></div>
+                </div>
+                <div class="form-group">
+                    <label for="task-visibility">Visibility Scope</label>
+                    <select id="task-visibility" name="visibility" class="form-control">
+                        <option value="ALL_COLLEGES">All Verified Colleges (Default)</option>
+                        <option value="MY_COLLEGE">Only My College</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="task-attachment-url">Reference Brief / Specification URL (optional, http/https)</label>
+                <input id="task-attachment-url" name="attachmentUrl" type="url" class="form-control"
+                       placeholder="https://docs.example.com/brief">
+                <div class="field-error" data-error-for="attachmentUrl"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Required Skills (click to toggle, max 15)</label>
+                <div id="skills-picker" class="chip-row"></div>
+            </div>
+
+            <button type="submit" id="save-task-btn" class="btn btn-primary">Publish Task</button>
+        </form>
+    </section>
+</main>
+
+<script type="module" src="/assets/js/post-task.js"></script>
+</body>
+</html>

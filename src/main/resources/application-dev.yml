@@ -1,0 +1,18 @@
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  servlet:
+    session:
+      cookie:
+        # Local HTTP development runs without TLS; set LOOPTASK_COOKIE_SECURE=true in HTTPS environments.
+        secure: ${LOOPTASK_COOKIE_SECURE:false}
+
+logging:
+  level:
+    com.looptask: DEBUG
+    org.flywaydb: INFO

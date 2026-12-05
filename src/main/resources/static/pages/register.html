@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand">
+            <span class="brand-mark">LT</span>
+            LoopTask
+        </a>
+        <div class="nav-actions">
+            <a href="/" class="btn btn-secondary btn-sm">Home</a>
+            <a href="/pages/login.html" class="btn btn-secondary btn-sm">Log In</a>
+        </div>
+    </div>
+</header>
+
+<main class="container auth-split-wrapper">
+    <section class="auth-showcase" aria-label="Campus Onboarding">
+        <div>
+            <h2>Join your college freelancing loop.</h2>
+            <p>Register once as a student to unlock both hiring peers and earning from campus &amp; inter-college projects.</p>
+            <ul class="auth-bullets">
+                <li><strong>Instant Account Activation:</strong> Sign in immediately right after creating your student account.</li>
+                <li><strong>College Admin Review:</strong> Your College Admin verifies your campus affiliation to unlock posting and applying.</li>
+                <li><strong>One Active College:</strong> Clean, accountable academic trust per student account.</li>
+            </ul>
+        </div>
+        <p>LoopTask · Verified Student Community</p>
+    </section>
+
+    <section class="auth-card" aria-labelledby="register-heading">
+        <h1 id="register-heading">Create student account</h1>
+        <p class="auth-subtitle">Select your college and enter your details to get started.</p>
+
+        <div id="form-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <form id="register-form" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full name</label>
+                <input class="form-control" type="text" id="fullName" name="fullName" autocomplete="name" required>
+                <div class="field-error" id="error-fullName"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="collegeId">College / Institution</label>
+                <select class="form-control" id="collegeId" name="collegeId" required>
+                    <option value="">Loading active colleges...</option>
+                </select>
+                <div class="form-hint" id="college-domain-hint">Only active verified colleges are listed.</div>
+                <div class="field-error" id="error-collegeId"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+                <div class="form-hint" id="domain-match-hint">Your College Admin will verify your campus affiliation after you sign in.</div>
+                <div class="field-error" id="error-email"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-action">
+                    <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" required>
+                    <button type="button" class="input-action-btn" data-toggle-password="password" aria-pressed="false">Show</button>
+                </div>
+                <div class="form-hint">8–72 characters with uppercase, lowercase, digit, and special character.</div>
+                <div class="field-error" id="error-password"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width" id="register-submit">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="/pages/login.html">Sign in here</a>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

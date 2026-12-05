@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile &amp; Skills — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+    <div id="verification-center" class="hidden"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>My Profile &amp; Skills</h1>
+            <p class="page-subtitle" id="profile-completion-label">Completion: 0%</p>
+            <progress id="profile-completion-bar" class="progress-native" value="0" max="100"></progress>
+        </div>
+        <a id="view-public-link" href="/pages/student-profile.html" class="btn btn-secondary">Preview Public Profile</a>
+    </div>
+
+    <div class="grid-2">
+        <section class="panel">
+            <h2>Profile Information</h2>
+            <form id="profile-form" novalidate>
+                <div class="form-group">
+                    <label for="pf-fullname">Full Name</label>
+                    <input id="pf-fullname" class="form-control" required maxlength="120">
+                    <div class="field-error" data-error-for="fullName"></div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-bio">Bio</label>
+                    <textarea id="pf-bio" rows="3" class="form-control" maxlength="1500"></textarea>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="pf-course">Course</label>
+                        <input id="pf-course" class="form-control" maxlength="120" placeholder="e.g. B.Tech">
+                    </div>
+                    <div class="form-group">
+                        <label for="pf-branch">Branch</label>
+                        <input id="pf-branch" class="form-control" maxlength="120" placeholder="e.g. CSE">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="pf-grad-year">Graduation Year</label>
+                        <input id="pf-grad-year" type="number" min="2000" max="2040" class="form-control">
+                        <div class="field-error" data-error-for="graduationYear"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pf-edu">Education Details</label>
+                        <input id="pf-edu" class="form-control" maxlength="500" placeholder="e.g. CGPA 8.7">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-avatar">Profile Picture URL (http/https)</label>
+                    <input id="pf-avatar" type="url" class="form-control" maxlength="500">
+                    <div class="field-error" data-error-for="profilePictureUrl"></div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-github">GitHub URL</label>
+                    <input id="pf-github" type="url" class="form-control" maxlength="500">
+                    <div class="field-error" data-error-for="githubUrl"></div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-linkedin">LinkedIn URL</label>
+                    <input id="pf-linkedin" type="url" class="form-control" maxlength="500">
+                    <div class="field-error" data-error-for="linkedinUrl"></div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-portfolio">Portfolio URL</label>
+                    <input id="pf-portfolio" type="url" class="form-control" maxlength="500">
+                    <div class="field-error" data-error-for="portfolioUrl"></div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-projects">Projects Summary</label>
+                    <textarea id="pf-projects" rows="3" class="form-control" maxlength="4000"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="pf-achievements">Achievements</label>
+                    <textarea id="pf-achievements" rows="2" class="form-control" maxlength="4000"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><input id="pf-public" type="checkbox" checked> Show my profile publicly in Browse Students</label>
+                </div>
+                <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Profile</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="card-top">
+                <h2>Manage Skills</h2>
+                <a href="/pages/skills.html" class="link-btn">Open Full Skills Manager</a>
+            </div>
+            <p class="auth-subtitle">Select from the catalog or add a custom skill with your proficiency level.</p>
+            <form id="add-skill-form" novalidate>
+                <div class="form-group">
+                    <label for="sk-catalog">Catalog Skill</label>
+                    <select id="sk-catalog" class="form-control">
+                        <option value="">-- Choose from catalog or enter custom below --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sk-custom">Or Custom Skill Name</label>
+                    <input id="sk-custom" class="form-control" maxlength="80" placeholder="e.g. Docker / Next.js / AutoCAD">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="sk-proficiency">Proficiency</label>
+                        <select id="sk-proficiency" class="form-control" required>
+                            <option value="BEGINNER">Beginner</option>
+                            <option value="INTERMEDIATE" selected>Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                            <option value="EXPERT">Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sk-years">Years Experience (optional)</label>
+                        <input id="sk-years" type="number" min="0" max="20" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" id="add-skill-btn" class="btn btn-primary">Add Skill</button>
+            </form>
+
+            <h3 class="page-section">Your Current Skills</h3>
+            <div id="my-skills-list" class="table-wrap"></div>
+        </section>
+    </div>
+
+    <section class="panel" id="change-password-section" aria-labelledby="change-password-heading">
+        <div class="card-top">
+            <div>
+                <h2 id="change-password-heading">Password &amp; Security</h2>
+                <p class="auth-subtitle">Update your account password securely while signed in.</p>
+            </div>
+            <button type="button" id="toggle-change-password-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="change-password-body">Change Password</button>
+        </div>
+        <div id="change-password-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+        <div id="change-password-body" class="hidden">
+            <form id="change-password-form" novalidate>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="cp-current-password">Current Password</label>
+                        <div class="input-with-action">
+                            <input type="password" id="cp-current-password" class="form-control" autocomplete="current-password" required>
+                            <button type="button" class="input-action-btn" data-toggle-password="cp-current-password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cp-new-password">New Password</label>
+                        <div class="input-with-action">
+                            <input type="password" id="cp-new-password" class="form-control" autocomplete="new-password" required>
+                            <button type="button" class="input-action-btn" data-toggle-password="cp-new-password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cp-confirm-password">Confirm New Password</label>
+                        <div class="input-with-action">
+                            <input type="password" id="cp-confirm-password" class="form-control" autocomplete="new-password" required>
+                            <button type="button" class="input-action-btn" data-toggle-password="cp-confirm-password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-hint">8–72 characters with uppercase, lowercase, digit, and special character.</div>
+                <div class="inline-actions page-section">
+                    <button type="submit" id="change-password-submit" class="btn btn-primary">Update Password</button>
+                    <button type="button" id="cancel-change-password-btn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel danger-zone-panel" id="account-settings-section" aria-labelledby="account-settings-heading">
+        <div class="card-top">
+            <div>
+                <h2 id="account-settings-heading">Account Settings</h2>
+                <p class="auth-subtitle">Permanently close your student account. Shared tasks, projects, deliverables, payment history, and reviews are preserved in anonymized form.</p>
+            </div>
+            <button type="button" id="open-delete-account-btn" class="btn btn-danger">Delete Account</button>
+        </div>
+    </section>
+</main>
+
+<div id="delete-account-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h2 id="delete-modal-title">Confirm Account Deletion</h2>
+            <button type="button" id="close-delete-account-modal" class="btn btn-secondary btn-sm">Cancel</button>
+        </div>
+        <div class="modal-body">
+            <div class="alert alert-warn">
+                <strong>What happens when you delete your student account:</strong><br>
+                Your login credentials, email address, bio, academic details, external links, and skill tags are permanently anonymized or removed, and all active sessions are signed out.<br>
+                Existing tasks, applications, projects, deliverables, payment records, reviews, messages, and audit logs remain preserved for collaborators under an anonymized student label.
+            </div>
+            <div id="delete-modal-alert" class="alert hidden" role="alert"></div>
+            <form id="delete-account-form" novalidate>
+                <div class="form-group">
+                    <label for="del-current-password">Current Password</label>
+                    <input type="password" id="del-current-password" class="form-control" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="del-confirm-check" required> I understand this deletion is permanent and I will no longer be able to log in.</label>
+                </div>
+                <div class="inline-actions">
+                    <button type="submit" id="del-confirm-submit" class="btn btn-danger">Permanently Delete Account</button>
+                    <button type="button" id="cancel-delete-account-btn" class="btn btn-secondary">Keep Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/assets/js/profile.js"></script>
+</body>
+</html>

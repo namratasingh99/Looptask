@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Students — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Browse Student Freelancers</h1>
+            <p class="page-subtitle">Explore verified student talent across engineering, design, media, and research.</p>
+        </div>
+    </div>
+
+    <section class="panel">
+        <form id="students-filter-form" class="filter-grid">
+            <div class="form-group">
+                <label for="student-q">Search</label>
+                <input id="student-q" class="form-control" placeholder="Name, course, skill, bio...">
+            </div>
+            <div class="form-group">
+                <label for="student-skill">Skill</label>
+                <select id="student-skill" class="form-control">
+                    <option value="">All Skills</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student-proficiency">Proficiency</label>
+                <select id="student-proficiency" class="form-control">
+                    <option value="">Any Level</option>
+                    <option value="BEGINNER">Beginner</option>
+                    <option value="INTERMEDIATE">Intermediate</option>
+                    <option value="ADVANCED">Advanced</option>
+                    <option value="EXPERT">Expert</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student-college">College</label>
+                <select id="student-college" class="form-control">
+                    <option value="">All Colleges</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student-sort">Sort By</label>
+                <select id="student-sort" class="form-control">
+                    <option value="completion">Most Complete</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="recent">Recently Updated</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><input id="student-verified-only" type="checkbox"> College Verified Only</label>
+            </div>
+            <div class="inline-actions">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="button" id="reset-students-btn" class="btn btn-secondary">Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <div id="students-grid" class="card-grid"></div>
+    <div id="students-pagination" class="pagination-row"></div>
+</main>
+
+<script type="module" src="/assets/js/students.js"></script>
+</body>
+</html>

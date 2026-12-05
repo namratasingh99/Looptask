@@ -1,0 +1,22 @@
+CREATE TABLE submissions (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    project_id BIGINT NOT NULL,
+    submitted_by_user_id BIGINT NOT NULL,
+    version_number INT NOT NULL,
+    summary TEXT NOT NULL,
+    deliverable_url VARCHAR(500) NULL,
+    attachment_url VARCHAR(500) NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING_REVIEW',
+    review_feedback TEXT NULL,
+    reviewed_by_user_id BIGINT NULL,
+    reviewed_at DATETIME(6) NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_submissions_project FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE CASCADE,
+    CONSTRAINT fk_submissions_submitter FOREIGN KEY (submitted_by_user_id) REFERENCES users (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_submissions_reviewer FOREIGN KEY (reviewed_by_user_id) REFERENCES users (id) ON DELETE SET NULL,
+    CONSTRAINT uq_submissions_project_version UNIQUE (project_id, version_number),
+    CONSTRAINT chk_submissions_status CHECK (status IN ('PENDING_REVIEW', 'REVISION_REQUESTED', 'APPROVED')),
+    INDEX idx_submissions_project_created (project_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

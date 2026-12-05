@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Messages</h1>
+            <p class="page-subtitle">Direct project and task discussions with verified peers.</p>
+        </div>
+        <div class="inline-actions">
+            <button type="button" id="new-message-btn" class="btn btn-primary">+ New Message</button>
+        </div>
+    </div>
+
+    <div class="split-layout">
+        <section class="panel">
+            <h2>Conversations</h2>
+            <div id="conversations-list" class="thread-list"></div>
+        </section>
+
+        <section class="panel">
+            <div class="card-top">
+                <div>
+                    <h2 id="thread-title">Select a conversation</h2>
+                    <p class="card-meta" id="thread-subtitle"></p>
+                </div>
+            </div>
+            <div id="messages-box" class="chat-box"></div>
+            <form id="send-message-form" class="otp-row hidden" novalidate>
+                <input id="message-input" class="form-control" maxlength="2000" required
+                       placeholder="Write a message...">
+                <button type="submit" id="send-msg-btn" class="btn btn-primary">Send</button>
+            </form>
+        </section>
+    </div>
+</main>
+
+<div id="new-message-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="new-msg-modal-title">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h2 id="new-msg-modal-title">Start a New Conversation</h2>
+            <button type="button" id="close-new-message-modal" class="btn btn-secondary btn-sm">Close</button>
+        </div>
+        <div class="modal-body">
+            <form id="msg-student-search-form" class="otp-row" novalidate>
+                <input type="search" id="msg-student-search" class="form-control"
+                       placeholder="Search by student name or college...">
+                <button type="submit" id="msg-student-search-btn" class="btn btn-secondary btn-sm">Search</button>
+            </form>
+
+            <div class="tab-bar" id="msg-college-scope-tabs" role="tablist" aria-label="College scope filter">
+                <button type="button" class="tab-btn active" data-scope="ALL">All Colleges</button>
+                <button type="button" class="tab-btn" data-scope="MY_COLLEGE">My College</button>
+            </div>
+
+            <div id="msg-modal-alert" class="alert hidden" role="alert"></div>
+            <div id="msg-student-results" class="modal-results"></div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/assets/js/messages.js"></script>
+</body>
+</html>

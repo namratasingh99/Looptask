@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoopTask — Learn, Build and Earn in College</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand">
+            <span class="brand-mark">LT</span>
+            LoopTask
+        </a>
+        <nav class="nav-actions" id="nav-actions" aria-label="Main navigation">
+            <a href="#how-it-works" class="btn btn-secondary btn-sm">How It Works</a>
+            <a href="#featured-tasks" class="btn btn-secondary btn-sm">Featured Tasks</a>
+            <a href="/pages/login.html" class="btn btn-secondary btn-sm" id="nav-login-link">Log In</a>
+            <a href="/pages/register.html" class="btn btn-primary btn-sm" id="nav-register-link">Get Started</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div id="session-area" class="page-section hidden">
+        <div id="session-summary" class="alert alert-info"></div>
+        <div id="verification-center-home"></div>
+    </div>
+
+    <section class="landing-hero" aria-label="Introduction">
+        <div class="landing-hero-grid">
+            <div>
+                <span class="hero-eyebrow">Campus-Verified Student Marketplace</span>
+                <h1>Learn, Build and Earn with Verified College Talent.</h1>
+                <p class="hero-lead">
+                    LoopTask connects verified college students to post projects, collaborate on real builds,
+                    deliver milestones, and build verified portfolios. One student account lets you both hire peers
+                    and earn by completing campus &amp; inter-college tasks.
+                </p>
+                <div class="inline-actions">
+                    <a href="/pages/register.html" class="btn btn-primary" id="hero-cta-primary">Join with College Email</a>
+                    <a href="#featured-tasks" class="btn btn-secondary" id="hero-cta-secondary">Explore Open Tasks</a>
+                </div>
+            </div>
+
+            <aside class="hero-highlight-panel" aria-label="Why LoopTask">
+                <h2>One Unified Student Identity</h2>
+                <p class="page-subtitle">No split accounts — switch effortlessly between posting and building.</p>
+                <ul class="hero-highlight-list">
+                    <li><strong>Post Tasks &amp; Hire Peers:</strong> Need a UI prototype, backend API, or poster? Scope budgets clearly and pick qualified student applicants.</li>
+                    <li><strong>Apply &amp; Build Experience:</strong> Match with tasks using verified skills, submit deliverables in project workspaces, and earn public reviews.</li>
+                    <li><strong>Campus-Verified Trust:</strong> Instant 6-digit OTP verification for official college domains or College Admin verification review.</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="landing-band" aria-label="How LoopTask Works">
+        <div class="section-heading">
+            <div>
+                <h2>How LoopTask Works</h2>
+                <p class="page-subtitle">From verified campus onboarding to completed project milestones in three steps.</p>
+            </div>
+        </div>
+        <div class="steps-grid">
+            <article class="step-card">
+                <div class="step-number">1</div>
+                <h3>Verify Your College</h3>
+                <p>Select your college at registration. Official domain emails unlock instant 6-digit OTP verification; personal emails support College Admin review.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-number">2</div>
+                <h3>Post or Apply</h3>
+                <p>Publish campus-only or inter-college tasks with budgets and required skills, or browse open work and submit tailored proposals.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-number">3</div>
+                <h3>Deliver &amp; Build Reputation</h3>
+                <p>Track milestones inside dedicated project workspaces, exchange direct messages, track offline payment confirmation, and earn verified reviews.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="featured-tasks" class="landing-band" aria-label="Featured Open Tasks">
+        <div class="section-heading">
+            <div>
+                <h2>Featured Open Opportunities</h2>
+                <p class="page-subtitle">Live inter-college tasks posted across active LoopTask campuses.</p>
+            </div>
+            <a href="/pages/tasks.html" class="link-btn" id="featured-browse-link">Browse Full Marketplace</a>
+        </div>
+        <div id="featured-tasks-grid" class="card-grid">
+            <div class="empty-state">Loading open campus opportunities...</div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div>
+            <strong>LoopTask</strong> — Learn, Build and Earn in College.
+        </div>
+        <div class="inline-actions">
+            <a href="/pages/register.html" class="link-btn">Register</a>
+            <a href="/pages/login.html" class="link-btn">Sign In</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/assets/js/home.js"></script>
+</body>
+</html>

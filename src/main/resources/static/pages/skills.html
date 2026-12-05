@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Manager — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Skills &amp; Proficiency</h1>
+            <p class="page-subtitle">Highlight your technical and creative strengths to get discovered for campus tasks.</p>
+        </div>
+        <div class="inline-actions">
+            <a href="/pages/profile.html" class="btn btn-secondary">Back to My Profile</a>
+            <a href="/pages/tasks.html" class="btn btn-primary">Browse Matching Tasks</a>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <section class="panel">
+            <h2>Add Skill</h2>
+            <p class="auth-subtitle">Filter the catalog by keyword or category, click to select, or enter a custom skill.</p>
+
+            <div class="form-group">
+                <label for="skill-search-input">Search Catalog</label>
+                <input id="skill-search-input" class="form-control" type="search" placeholder="Search e.g. React, Python, Figma...">
+            </div>
+
+            <div id="skill-category-tabs" class="tab-bar" role="tablist" aria-label="Skill Categories"></div>
+            <div id="skill-catalog-chips" class="chip-row"></div>
+
+            <hr class="auth-divider">
+
+            <form id="skills-add-form" novalidate>
+                <div class="form-group">
+                    <label for="sk-catalog">Selected Catalog Skill</label>
+                    <select id="sk-catalog" class="form-control">
+                        <option value="">-- Choose from catalog or enter custom below --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sk-custom">Or Custom Skill Name</label>
+                    <input id="sk-custom" class="form-control" maxlength="80" placeholder="e.g. Docker / Next.js / AutoCAD">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="sk-proficiency">Proficiency</label>
+                        <select id="sk-proficiency" class="form-control" required>
+                            <option value="BEGINNER">Beginner</option>
+                            <option value="INTERMEDIATE" selected>Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                            <option value="EXPERT">Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sk-years">Years Experience (optional)</label>
+                        <input id="sk-years" type="number" min="0" max="20" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" id="sk-add-btn" class="btn btn-primary">Add Skill to Profile</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="card-top">
+                <h2>Your Active Skills</h2>
+                <span class="badge" id="skills-count-badge">0 skills</span>
+            </div>
+            <p class="auth-subtitle">Adjust proficiency levels anytime or remove skills no longer relevant.</p>
+            <div id="my-skills-table" class="table-wrap"></div>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="/assets/js/skills.js"></script>
+</body>
+</html>

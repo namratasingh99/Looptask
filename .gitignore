@@ -1,0 +1,38 @@
+# Compiled outputs
+target/
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs & OS files
+*.log
+startup-log.txt
+logs/
+*.pid
+hs_err_pid*
+*.hprof
+.DS_Store
+Thumbs.db
+
+# Local runtime uploads (never commit user-uploaded files)
+uploads/
+
+# Local environment secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+application-local*.yml
+

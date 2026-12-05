@@ -1,0 +1,21 @@
+package com.looptask.notification;
+
+/**
+ * Categorized marketplace notification event types.
+ */
+public enum NotificationType {
+    COLLEGE_VERIFICATION,
+    APPLICATION_RECEIVED,
+    APPLICATION_DECISION,
+    PROJECT_STARTED,
+    SUBMISSION_RECEIVED,
+    PROGRESS_APPROVED,
+    REVISION_REQUESTED,
+    SUBMISSION_REJECTED,
+    PROJECT_COMPLETED,
+    PROJECT_CANCELLED,
+    MESSAGE_RECEIVED,
+    REVIEW_RECEIVED,
+    PAYMENT_UPDATED,
+    ADMIN_DELETION_REQUEST
+}

@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${LOOPTASK_DB_URL}
+    username: ${LOOPTASK_DB_USER}
+    password: ${LOOPTASK_DB_PASSWORD}
+  jpa:
+    show-sql: false
+
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+        same-site: lax
+
+looptask:
+  app:
+    base-url: ${LOOPTASK_BASE_URL}
+  cors:
+    allowed-origins: ${LOOPTASK_ALLOWED_ORIGINS}
+
+logging:
+  level:
+    com.looptask: INFO
+    org.springframework.security: WARN

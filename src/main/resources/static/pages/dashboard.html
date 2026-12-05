@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+    <div id="verification-center" class="hidden"></div>
+
+    <div class="page-header">
+        <div>
+            <h1 id="welcome-heading">Student Workspace</h1>
+            <p class="page-subtitle" id="welcome-subtitle">Loading your campus freelance overview...</p>
+        </div>
+        <div class="inline-actions">
+            <a href="/pages/post-task.html" class="btn btn-primary" id="dash-post-task-btn">+ Post a Task</a>
+            <a href="/pages/tasks.html" class="btn btn-secondary">Find Work</a>
+            <a href="/pages/skills.html" class="btn btn-secondary">Manage Skills</a>
+        </div>
+    </div>
+
+    <section class="stats-grid" id="dashboard-stats"></section>
+
+    <div class="grid-2">
+        <section class="panel">
+            <div class="card-top">
+                <h2>Recent Open Tasks</h2>
+                <a href="/pages/tasks.html" class="link-btn">View All Tasks</a>
+            </div>
+            <div id="recent-tasks-list"></div>
+        </section>
+
+        <section class="panel">
+            <div class="card-top">
+                <h2>Your Projects</h2>
+                <a href="/pages/projects.html" class="link-btn">All Projects</a>
+            </div>
+            <div id="recent-projects-list"></div>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="/assets/js/dashboard.js"></script>
+</body>
+</html>

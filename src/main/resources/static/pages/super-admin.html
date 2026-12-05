@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Console — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand">
+            <span class="brand-mark">LT</span>
+            LoopTask
+        </a>
+        <div class="nav-actions">
+            <span id="admin-badge" class="badge">Super Admin</span>
+            <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Log Out</button>
+        </div>
+    </div>
+</header>
+
+<main class="container page-section" data-console="super-admin">
+    <div id="console-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Platform Administration</h1>
+            <p class="page-subtitle">Manage registered colleges, official email domains, admin invitations, and platform diagnostics.</p>
+        </div>
+    </div>
+
+    <section id="platform-overview-stats" class="stats-grid"></section>
+
+    <section class="panel" aria-labelledby="health-heading">
+        <div class="card-top">
+            <h2 id="health-heading">System Health Diagnostics</h2>
+            <button type="button" id="refresh-health-btn" class="btn btn-secondary btn-sm">Recheck</button>
+        </div>
+        <div id="system-health-box" class="status-bar">Checking backend &amp; database connectivity...</div>
+    </section>
+
+    <section class="panel" id="super-admin-notifications-panel" aria-labelledby="sa-notif-heading">
+        <div class="card-top">
+            <div>
+                <h2 id="sa-notif-heading">Admin Notifications <span id="sa-notif-count" class="nav-count hidden">0</span></h2>
+                <p class="auth-subtitle">Alerts for College Admin deletion requests and security actions.</p>
+            </div>
+            <button type="button" id="sa-mark-all-read-btn" class="btn btn-secondary btn-sm">Mark All Read</button>
+        </div>
+        <div id="sa-notifications-list"></div>
+    </section>
+
+    <section class="panel" id="deletion-requests" aria-labelledby="sa-del-req-heading">
+        <div class="card-top">
+            <div>
+                <h2 id="sa-del-req-heading">College Admin Deletion Requests</h2>
+                <p class="auth-subtitle">Review suspended College Admin deletion requests. Colleges must have another active College Admin before approval.</p>
+            </div>
+        </div>
+        <div class="tab-bar" id="deletion-request-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-status="">All Requests</button>
+            <button type="button" class="tab-btn" data-status="PENDING">Pending</button>
+            <button type="button" class="tab-btn" data-status="APPROVED">Approved</button>
+            <button type="button" class="tab-btn" data-status="REJECTED">Rejected</button>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Administrator</th>
+                    <th>College</th>
+                    <th>Requested At</th>
+                    <th>Status</th>
+                    <th>Reason / Note</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="deletion-requests-body">
+                <tr><td colspan="6">Loading deletion requests...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="deletion-requests-pagination" class="pagination-row"></div>
+    </section>
+
+    <section class="panel">
+        <h2>College-Wise Verification Statistics</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>College</th>
+                    <th>Approved Domain</th>
+                    <th>Total</th>
+                    <th>Auto Verified</th>
+                    <th>Manual Verified</th>
+                    <th>Pending</th>
+                    <th>Rejected</th>
+                    <th>Revoked</th>
+                </tr>
+                </thead>
+                <tbody id="college-stats-body">
+                <tr><td colspan="8">Loading statistics...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="grid-2">
+        <section class="panel">
+            <h2>Register College</h2>
+            <form id="create-college-form" novalidate>
+                <div class="form-group">
+                    <label for="college-name">College Name</label>
+                    <input id="college-name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="college-code">Short Code</label>
+                    <input id="college-code" name="code" class="form-control" required placeholder="e.g. GLBITM">
+                </div>
+                <div class="form-group">
+                    <label for="college-domain">Approved Email Domain (optional)</label>
+                    <input id="college-domain" name="emailDomain" class="form-control" placeholder="e.g. glbitm.ac.in">
+                </div>
+                <div class="form-group">
+                    <label for="college-city">City</label>
+                    <input id="college-city" name="city" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="college-state">State</label>
+                    <input id="college-state" name="state" class="form-control" required>
+                </div>
+                <button type="submit" id="create-college-submit" class="btn btn-primary full-width">Add Active College</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Invite College Admin</h2>
+            <form id="invite-admin-form" novalidate>
+                <div class="form-group">
+                    <label for="invite-college-id">College</label>
+                    <select id="invite-college-id" name="collegeId" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="invite-name">Admin Full Name</label>
+                    <input id="invite-name" name="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="invite-email">Admin Email</label>
+                    <input id="invite-email" name="email" type="email" class="form-control" required>
+                </div>
+                <button type="submit" id="invite-admin-submit" class="btn btn-primary full-width">Create Invite Link</button>
+            </form>
+            <div id="invite-link-result" class="alert alert-success hidden page-section" aria-live="polite">
+                <div id="invite-link-summary"></div>
+                <div class="input-with-action page-section">
+                    <input id="generated-invite-url" type="text" class="form-control" readonly aria-label="Generated College Admin invite link">
+                    <button type="button" id="copy-invite-url-btn" class="input-action-btn">Copy</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="panel">
+        <h2>Registered Colleges &amp; Domain Configuration</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Code</th>
+                    <th>Approved Domain</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="colleges-table-body">
+                <tr><td colspan="6">Loading colleges...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="colleges-pagination" class="pagination-row"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Unassigned / Revoked Students</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Previous / Requested College</th>
+                    <th>Assign to Active College</th>
+                </tr>
+                </thead>
+                <tbody id="unassigned-students-body">
+                <tr><td colspan="4">Loading unassigned students...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="unassigned-pagination" class="pagination-row"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Recent Audit Logs</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>IP</th>
+                </tr>
+                </thead>
+                <tbody id="audit-logs-body">
+                <tr><td colspan="5">Loading audit logs...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="audit-logs-pagination" class="pagination-row"></div>
+    </section>
+</main>
+
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>My Projects</h1>
+            <p class="page-subtitle">Track active deliverables, revision cycles, completed work, and peer payments.</p>
+        </div>
+        <a href="/pages/tasks.html" class="btn btn-secondary">Browse Tasks</a>
+    </div>
+
+    <div class="grid-2">
+        <div class="tab-bar" id="project-role-tabs">
+            <button type="button" class="tab-btn active" data-role="all">All Projects</button>
+            <button type="button" class="tab-btn" data-role="freelancer">As Freelancer</button>
+            <button type="button" class="tab-btn" data-role="creator">As Task Creator</button>
+        </div>
+        <div class="form-group">
+            <select id="project-status-filter" class="form-control">
+                <option value="">All Statuses</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="SUBMITTED">Submitted</option>
+                <option value="REVISION_REQUESTED">Revision Requested</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="projects-grid" class="card-grid"></div>
+</main>
+
+<script type="module" src="/assets/js/projects.js"></script>
+</body>
+</html>

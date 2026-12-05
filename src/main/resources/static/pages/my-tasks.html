@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Posted Tasks — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>My Posted Tasks</h1>
+            <p class="page-subtitle">Manage your published tasks, review applicants, or edit open scopes.</p>
+        </div>
+        <a href="/pages/post-task.html" class="btn btn-primary">Post New Task</a>
+    </div>
+
+    <div class="tab-bar" id="my-tasks-tabs">
+        <button type="button" class="tab-btn active" data-status="">All</button>
+        <button type="button" class="tab-btn" data-status="OPEN">Open</button>
+        <button type="button" class="tab-btn" data-status="IN_PROGRESS">In Progress</button>
+        <button type="button" class="tab-btn" data-status="COMPLETED">Completed</button>
+        <button type="button" class="tab-btn" data-status="CLOSED">Closed</button>
+        <button type="button" class="tab-btn" data-status="CANCELLED">Cancelled</button>
+    </div>
+
+    <div id="my-tasks-list" class="card-grid"></div>
+</main>
+
+<script type="module" src="/assets/js/my-tasks.js"></script>
+</body>
+</html>

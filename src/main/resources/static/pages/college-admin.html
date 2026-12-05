@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admin Console — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand">
+            <span class="brand-mark">LT</span>
+            LoopTask
+        </a>
+        <div class="nav-actions">
+            <span id="admin-badge" class="badge">College Admin</span>
+            <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Log Out</button>
+        </div>
+    </div>
+</header>
+
+<main class="container page-section" data-console="college-admin">
+    <div id="console-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>College Verification &amp; Operations</h1>
+            <p class="page-subtitle">Review student domain OTP status, approve manual verification requests, and manage campus access.</p>
+        </div>
+    </div>
+
+    <section id="college-overview-stats" class="stats-grid"></section>
+
+    <section class="panel">
+        <div class="card-top">
+            <div>
+                <h2>College Student Directory</h2>
+                <p class="auth-subtitle">Filter by verification status or search by student name and email.</p>
+            </div>
+            <form id="college-student-search-form" class="otp-row" novalidate>
+                <input type="search" id="college-student-search" class="form-control" placeholder="Search name or email...">
+                <button type="submit" id="college-search-btn" class="btn btn-secondary btn-sm">Search</button>
+                <button type="button" id="college-search-clear" class="btn btn-secondary btn-sm">Clear</button>
+            </form>
+        </div>
+
+        <div class="tab-bar" id="college-student-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-filter="ALL">All Students</button>
+            <button type="button" class="tab-btn" data-filter="AUTO_VERIFIED">Automatically Verified</button>
+            <button type="button" class="tab-btn" data-filter="MANUAL_VERIFIED">Manually Verified</button>
+            <button type="button" class="tab-btn" data-filter="PENDING">Pending Requests</button>
+            <button type="button" class="tab-btn" data-filter="REJECTED">Rejected Requests</button>
+            <button type="button" class="tab-btn" data-filter="REVOKED">Revoked Students</button>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Method</th>
+                    <th>Note / Reason</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="college-students-body">
+                <tr><td colspan="6">Loading students...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="college-students-pagination" class="pagination-row"></div>
+    </section>
+
+    <section class="panel hidden" id="student-history-panel">
+        <div class="card-top">
+            <h2 id="history-panel-title">Verification History</h2>
+            <button type="button" id="close-history-panel" class="btn btn-secondary btn-sm">Close</button>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Event</th>
+                    <th>Method</th>
+                    <th>Actor ID</th>
+                    <th>Reason / Note</th>
+                </tr>
+                </thead>
+                <tbody id="student-history-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" id="admin-change-password-section" aria-labelledby="admin-change-password-heading">
+        <div class="card-top">
+            <div>
+                <h2 id="admin-change-password-heading">Password &amp; Security</h2>
+                <p class="auth-subtitle">Update your administrator password securely while signed in.</p>
+            </div>
+            <button type="button" id="toggle-change-password-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="change-password-body">Change Password</button>
+        </div>
+        <div id="change-password-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+        <div id="change-password-body" class="hidden">
+            <form id="change-password-form" novalidate>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="cp-current-password">Current Password</label>
+                        <div class="input-with-action">
+                            <input type="password" id="cp-current-password" class="form-control" autocomplete="current-password" required>
+                            <button type="button" class="input-action-btn" data-toggle-password="cp-current-password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cp-new-password">New Password</label>
+                        <div class="input-with-action">
+                            <input type="password" id="cp-new-password" class="form-control" autocomplete="new-password" required>
+                            <button type="button" class="input-action-btn" data-toggle-password="cp-new-password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cp-confirm-password">Confirm New Password</label>
+                        <div class="input-with-action">
+                            <input type="password" id="cp-confirm-password" class="form-control" autocomplete="new-password" required>
+                            <button type="button" class="input-action-btn" data-toggle-password="cp-confirm-password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-hint">8–72 characters with uppercase, lowercase, digit, and special character.</div>
+                <div class="inline-actions page-section">
+                    <button type="submit" id="change-password-submit" class="btn btn-primary">Update Password</button>
+                    <button type="button" id="cancel-change-password-btn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel danger-zone-panel" aria-labelledby="admin-account-heading">
+        <div class="card-top">
+            <div>
+                <h2 id="admin-account-heading">College Admin Profile &amp; Account Settings</h2>
+                <p class="auth-subtitle">Request closure of your College Admin account. Submitting a request suspends your access immediately pending Super Admin approval.</p>
+            </div>
+            <button type="button" id="open-admin-delete-btn" class="btn btn-danger">Delete Account</button>
+        </div>
+    </section>
+</main>
+
+<div id="admin-delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-delete-title">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h2 id="admin-delete-title">Request College Admin Account Deletion</h2>
+            <button type="button" id="close-admin-delete-modal" class="btn btn-secondary btn-sm">Cancel</button>
+        </div>
+        <div class="modal-body">
+            <div class="alert alert-warn">
+                <strong>Important Approval &amp; Access Rules:</strong><br>
+                1. Your College Admin access will be <strong>suspended immediately</strong> upon submitting this request.<br>
+                2. A Super Admin will be notified and must approve or reject your request.<br>
+                3. If you are the only active College Admin for this college, a replacement administrator must be assigned before final deletion.
+            </div>
+            <div id="admin-delete-alert" class="alert hidden" role="alert"></div>
+            <form id="admin-delete-form" novalidate>
+                <div class="form-group">
+                    <label for="admin-del-password">Confirm Current Password</label>
+                    <input type="password" id="admin-del-password" class="form-control" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-del-reason">Reason for leaving / deletion (optional)</label>
+                    <textarea id="admin-del-reason" rows="2" class="form-control" maxlength="500"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="admin-del-confirm" required> I understand my access will be suspended immediately pending Super Admin approval.</label>
+                </div>
+                <div class="inline-actions">
+                    <button type="submit" id="admin-del-submit" class="btn btn-danger">Submit Deletion Request</button>
+                    <button type="button" id="cancel-admin-delete-btn" class="btn btn-secondary">Keep Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

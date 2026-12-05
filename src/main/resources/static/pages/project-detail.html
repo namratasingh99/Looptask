@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Workspace — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1 id="proj-title">Loading project...</h1>
+            <p class="page-subtitle" id="proj-meta"></p>
+        </div>
+        <div class="inline-actions" id="proj-header-actions">
+            <a href="/pages/projects.html" class="btn btn-secondary">All Projects</a>
+        </div>
+    </div>
+
+    <section class="panel" id="progress-panel">
+        <div class="card-top">
+            <div>
+                <h2>Project Progress &amp; Lifecycle</h2>
+                <p class="card-meta" id="proj-progress-text">Project Progress: 0%</p>
+            </div>
+            <div id="proj-status-pill"></div>
+        </div>
+        <progress id="proj-progress-bar" class="progress-native" value="0" max="100"></progress>
+        <div id="proj-approval-summary" class="card-meta page-section"></div>
+        <p class="card-meta" id="proj-progress-note"></p>
+
+        <div id="complete-project-wrap" class="inline-panel-box hidden">
+            <div class="card-top">
+                <div>
+                    <strong>Final Deliverable Completion</strong>
+                    <p class="card-meta">Once satisfied with approved work, mark the project completed. Payment tracking remains independent.</p>
+                </div>
+                <button type="button" id="complete-project-btn" class="btn btn-primary btn-sm">Complete Project (Final Approval)</button>
+            </div>
+        </div>
+
+        <form id="cancel-project-form" class="otp-row hidden page-section">
+            <input id="cancel-reason-input" class="form-control" maxlength="500" placeholder="Cancellation reason (min 5 chars)">
+            <button type="submit" class="btn btn-danger btn-sm">Cancel Project</button>
+        </form>
+
+        <div class="card-top page-section">
+            <h3>Approved Progress History</h3>
+        </div>
+        <div id="progress-history-list"></div>
+    </section>
+
+    <div class="grid-2">
+        <section class="panel">
+            <h2 id="submissions-section-heading">Work Submissions &amp; Evidence</h2>
+            <div id="submit-work-section" class="hidden">
+                <h3>Submit Work &amp; Progress Evidence</h3>
+                <p class="auth-subtitle">Upload work evidence for task creator review. Only the task creator can approve progress updates.</p>
+                <form id="submit-work-form" novalidate>
+                    <div class="form-group">
+                        <label for="sub-title">Work Title</label>
+                        <input id="sub-title" type="text" class="form-control" minlength="3" maxlength="160" required
+                               placeholder="e.g. Homepage and navigation completed">
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-summary">Detailed Work Description</label>
+                        <textarea id="sub-summary" rows="3" class="form-control" minlength="10" maxlength="4000" required
+                                  placeholder="Explain what was built, verified, or tested in this update..."></textarea>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="sub-completed">Work Completed So Far (optional)</label>
+                            <textarea id="sub-completed" rows="2" class="form-control" maxlength="4000"
+                                      placeholder="Key completed deliverables..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="sub-remaining">Remaining Work (optional)</label>
+                            <textarea id="sub-remaining" rows="2" class="form-control" maxlength="4000"
+                                      placeholder="Remaining milestones or next steps..."></textarea>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="sub-deliverable">GitHub Repository URL (optional)</label>
+                            <input id="sub-deliverable" type="url" class="form-control" maxlength="500" placeholder="https://github.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label for="sub-demo">Live Website / Demo URL (optional)</label>
+                            <input id="sub-demo" type="url" class="form-control" maxlength="500" placeholder="https://demo.example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-files">Supporting Documents &amp; Files (optional, max 5 files, 10 MB each)</label>
+                        <input id="sub-files" type="file" class="form-control" multiple
+                               accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.zip,.txt">
+                        <div class="form-hint">Allowed: PDF, Word, Excel, PowerPoint, PNG/JPG screenshots, ZIP archives, TXT.</div>
+                    </div>
+                    <button type="submit" id="submit-work-btn" class="btn btn-primary">Submit Work &amp; Progress Evidence</button>
+                </form>
+                <hr class="auth-divider">
+            </div>
+
+            <h3 id="submission-history-heading">Submission History</h3>
+            <div id="submissions-list"></div>
+        </section>
+
+        <section class="panel" id="payment-panel">
+            <h2>Peer Payment Tracking (UPI / Offline)</h2>
+            <p class="auth-subtitle">Project completion and payment confirmation are tracked separately. Both payer and recipient must confirm before a payment is marked fully confirmed.</p>
+            <div id="payment-summary"></div>
+
+            <form id="payer-confirm-form" class="hidden" novalidate>
+                <h3>Record &amp; Confirm Payment Made (Payer)</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="pay-amount">Amount Paid (INR)</label>
+                        <input id="pay-amount" type="number" min="0.01" step="0.01" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pay-method">Payment Method</label>
+                        <select id="pay-method" class="form-control">
+                            <option value="UPI">UPI</option>
+                            <option value="BANK_TRANSFER">Bank Transfer</option>
+                            <option value="CASH">Cash</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pay-ref">UTR / Transaction Reference (optional)</label>
+                    <input id="pay-ref" class="form-control" maxlength="120" placeholder="e.g. UPI Ref 4123...">
+                </div>
+                <div class="form-group">
+                    <label for="pay-note">Note (optional)</label>
+                    <input id="pay-note" class="form-control" maxlength="500">
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="pay-confirm-check" required> I confirm I have sent this offline/UPI payment to the recipient.</label>
+                </div>
+                <button type="submit" id="payer-confirm-submit" class="btn btn-primary btn-sm">Confirm Payment Made</button>
+            </form>
+
+            <div id="payee-confirm-wrap" class="hidden">
+                <h3>Confirm Payment Received (Recipient)</h3>
+                <div class="form-group">
+                    <label for="payee-note">Receipt Note (optional)</label>
+                    <input id="payee-note" class="form-control" maxlength="500" placeholder="e.g. Received via UPI">
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="payee-confirm-check"> I confirm I have received the recorded payment amount.</label>
+                </div>
+                <button type="button" id="payee-confirm-btn" class="btn btn-primary btn-sm">Confirm Payment Received</button>
+            </div>
+
+            <form id="milestone-form" class="otp-row page-section" novalidate>
+                <input id="ms-title" class="form-control" maxlength="140" placeholder="Add milestone (e.g. 50% advance)" required>
+                <input id="ms-amount" type="number" min="1" step="0.01" class="form-control" placeholder="Amount ₹" required>
+                <button type="submit" class="btn btn-secondary btn-sm">Add Milestone</button>
+            </form>
+
+            <div id="milestones-list"></div>
+
+            <div class="card-top page-section">
+                <h3>Payment History</h3>
+                <button type="button" id="toggle-payment-history-btn" class="btn btn-secondary btn-sm hidden" aria-expanded="true" aria-controls="payment-history-list">Hide Payment History</button>
+            </div>
+            <div id="payment-history-list"></div>
+
+            <form id="dispute-form" class="otp-row page-section" novalidate>
+                <input id="dispute-reason" class="form-control" maxlength="500" placeholder="Flag payment dispute reason (min 5 chars)...">
+                <button type="submit" class="btn btn-danger btn-sm">Flag Dispute</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="panel" id="reviews-panel">
+        <h2>Project Reviews &amp; Ratings</h2>
+        <form id="review-form" class="hidden" novalidate>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="rev-rating">Star Rating (1 to 5)</label>
+                    <select id="rev-rating" class="form-control">
+                        <option value="5">5 — Outstanding</option>
+                        <option value="4">4 — Good</option>
+                        <option value="3">3 — Satisfactory</option>
+                        <option value="2">2 — Needs Improvement</option>
+                        <option value="1">1 — Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rev-comment">Written Feedback</label>
+                    <input id="rev-comment" class="form-control" maxlength="2000" required
+                           placeholder="Share collaboration feedback...">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+        <div id="project-reviews-list"></div>
+    </section>
+</main>
+
+<script type="module" src="/assets/js/project-detail.js"></script>
+</body>
+</html>

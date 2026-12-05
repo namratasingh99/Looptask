@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div class="avatar-wrap">
+            <div id="profile-avatar" class="avatar-fallback">ST</div>
+            <div>
+                <h1 id="profile-name">Student Profile</h1>
+                <p class="page-subtitle" id="profile-subtitle"></p>
+            </div>
+        </div>
+        <div class="inline-actions" id="profile-actions">
+            <a href="/pages/students.html" class="btn btn-secondary">All Students</a>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <section class="panel">
+            <h2>About &amp; Academics</h2>
+            <p id="profile-bio"></p>
+            <p class="card-meta" id="profile-academics"></p>
+            <h3>Links</h3>
+            <div id="profile-links" class="inline-actions"></div>
+            <h3>Projects &amp; Achievements</h3>
+            <p id="profile-projects"></p>
+            <p id="profile-achievements"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Verified Skills</h2>
+            <div id="profile-skills" class="chip-row"></div>
+            <h2 class="page-section">Ratings &amp; Reviews</h2>
+            <p class="card-meta" id="rating-summary"></p>
+            <div id="reviews-list"></div>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="/assets/js/student-profile.js"></script>
+</body>
+</html>

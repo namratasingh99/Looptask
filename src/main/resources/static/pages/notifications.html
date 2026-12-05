@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Notifications</h1>
+            <p class="page-subtitle">Stay updated on college verification, applications, deliverables, messages, and payments.</p>
+        </div>
+        <button type="button" id="mark-all-read-btn" class="btn btn-secondary">Mark All Read</button>
+    </div>
+
+    <div class="tab-bar" id="notif-tabs">
+        <button type="button" class="tab-btn active" data-unread="false">All Notifications</button>
+        <button type="button" class="tab-btn" data-unread="true">Unread Only</button>
+    </div>
+
+    <div id="notifications-list"></div>
+</main>
+
+<script type="module" src="/assets/js/notifications.js"></script>
+</body>
+</html>

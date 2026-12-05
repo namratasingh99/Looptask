@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Details — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
+</head>
+<body>
+<header id="app-header" class="site-header"></header>
+
+<main class="container page-section">
+    <div id="page-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <div class="page-header">
+        <div>
+            <h1 id="task-title">Loading task...</h1>
+            <p class="page-subtitle" id="task-meta"></p>
+        </div>
+        <div class="inline-actions" id="task-actions">
+            <a href="/pages/tasks.html" class="btn btn-secondary">Back to Tasks</a>
+        </div>
+    </div>
+
+    <section class="panel" id="task-details-panel">
+        <div class="chip-row" id="task-pills"></div>
+        <p id="task-description"></p>
+        <div id="task-skills" class="chip-row"></div>
+        <div id="task-attachment" class="form-hint"></div>
+    </section>
+
+    <div id="owner-apply-notice" class="alert alert-info hidden" role="status"></div>
+
+    <section class="panel hidden" id="apply-panel">
+        <h2>Apply for this Task</h2>
+        <p class="auth-subtitle">Submit your proposed quote, timeline, and pitch to the task creator.</p>
+        <form id="apply-form" novalidate>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="apply-amount">Proposed Amount (INR)</label>
+                    <input id="apply-amount" type="number" min="0" step="1" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="apply-days">Estimated Days</label>
+                    <input id="apply-days" type="number" min="1" max="365" class="form-control" value="7">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="apply-cover">Cover Letter / Proposal</label>
+                <textarea id="apply-cover" rows="4" class="form-control" required
+                          placeholder="Explain your relevant experience, approach, and deliverables..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="apply-portfolio">Portfolio Note / Relevant Links (optional)</label>
+                <input id="apply-portfolio" class="form-control" maxlength="500" placeholder="GitHub / Figma / past work summary">
+            </div>
+            <button type="submit" id="apply-submit-btn" class="btn btn-primary">Submit Application</button>
+        </form>
+    </section>
+
+    <section class="panel hidden" id="creator-applications-panel">
+        <h2>Incoming Applications</h2>
+        <p class="auth-subtitle">Review applicants and accept one proposal to launch an active project workspace.</p>
+        <div id="applications-list"></div>
+    </section>
+</main>
+
+<script type="module" src="/assets/js/task-detail.js"></script>
+</body>
+</html>

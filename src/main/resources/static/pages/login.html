@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In — LoopTask</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand">
+            <span class="brand-mark">LT</span>
+            LoopTask
+        </a>
+        <div class="nav-actions">
+            <a href="/" class="btn btn-secondary btn-sm">Home</a>
+            <a href="/pages/register.html" class="btn btn-primary btn-sm">Create Account</a>
+        </div>
+    </div>
+</header>
+
+<main class="container auth-split-wrapper">
+    <section class="auth-showcase" aria-label="LoopTask Workspace">
+        <div>
+            <h2>Welcome back to your campus marketplace.</h2>
+            <p>Sign in with your LoopTask account to track active projects, review applications, message collaborators, and post new tasks.</p>
+            <ul class="auth-bullets">
+                <li><strong>One Student Account:</strong> Manage tasks you post and projects you deliver from a single workspace.</li>
+                <li><strong>Verified Campuses:</strong> Campus-affiliated peers are reviewed by College Admins before collaborating.</li>
+                <li><strong>Transparent Workflows:</strong> Milestones, progress check-ins, payment logs, and peer reviews built in.</li>
+            </ul>
+        </div>
+        <p>LoopTask · Learn, Build and Earn in College</p>
+    </section>
+
+    <section class="auth-card" aria-labelledby="login-heading">
+        <h1 id="login-heading">Sign in</h1>
+        <p class="auth-subtitle">Enter your account email and password to continue.</p>
+
+        <div id="form-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+                <div class="field-error" id="error-email"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-action">
+                    <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required>
+                    <button type="button" class="input-action-btn" data-toggle-password="password" aria-pressed="false">Show</button>
+                </div>
+                <div class="field-error" id="error-password"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width" id="login-submit">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            New to LoopTask? <a href="/pages/register.html">Create a student account</a>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>
